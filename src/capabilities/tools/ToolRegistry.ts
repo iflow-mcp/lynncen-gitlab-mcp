@@ -62,15 +62,20 @@ export class ToolRegistry {
       }
     }
 
-    return tools.map((tool) => ({
-      name: tool.name,
-      description: tool.description,
-      inputSchema: zodToJsonSchema(tool.inputSchema),
-      category: tool.metadata?.category,
-      tags: tool.metadata?.tags,
-      plugin: tool.metadata?.plugin,
-      deprecated: tool.metadata?.deprecated,
-    }));
+    const result: ToolInfo[] = [];
+    for (const tool of tools) {
+      const schema = zodToJsonSchema(tool.inputSchema);
+      result.push({
+        name: tool.name,
+        description: tool.description,
+        inputSchema: schema,
+        category: tool.metadata?.category,
+        tags: tool.metadata?.tags,
+        plugin: tool.metadata?.plugin,
+        deprecated: tool.metadata?.deprecated,
+      });
+    }
+    return result;
   }
 
   /**
@@ -112,4 +117,3 @@ export class ToolRegistry {
     return this.tools.size;
   }
 }
-
